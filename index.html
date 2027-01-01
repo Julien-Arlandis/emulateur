@@ -168,12 +168,13 @@ html { scroll-padding: calc(var(--bandeau, 0px) + 10px) 0 84px; }
 #plateau { display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 1fr); gap: 20px 32px; align-items: start; }
 .champ { position: relative; width: 100%; } .champ > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: none; stroke-width: 1; }
 .champ .lune { fill: #f3e7c0; opacity: .13; } .champ .tour { fill: #0d1322; opacity: .75; } .champ .fenetre { fill: #ffd98a; opacity: .13; }
-.champ .insert { stroke: var(--lampe); stroke-width: .5; fill: #ffe08a1a; } .champ .insert.on { fill: var(--lampe); filter: drop-shadow(0 0 2px #ffe08a); } .champ .bord { stroke: #7c879b; stroke-width: 1.2; } .champ .mur { stroke: #8f9bb0; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; } .champ .aplat { fill: #33436f; stroke: #8f9bb0; stroke-width: .7; stroke-linejoin: round; }
+.champ .insert { stroke: var(--lampe); stroke-width: .5; fill: #ffe08a1a; } .champ .insert.on { fill: var(--lampe); filter: drop-shadow(0 0 2px #ffe08a); } .champ .jumeau { stroke: #c9d2e2; stroke-width: .6; fill: #1a2340; } .champ .jumeau.on { fill: var(--entree); } .champ .bord { stroke: #7c879b; stroke-width: 1.2; } .champ .mur { stroke: #8f9bb0; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; } .champ .aplat { fill: #33436f; stroke: #8f9bb0; stroke-width: .7; stroke-linejoin: round; }
 .champ .rampe { stroke: #86a6c9; stroke-width: 11; stroke-linejoin: round; } .champ .dedans { stroke: #2b4167; stroke-width: 9.6; }
 .champ .batteur { transition: transform .06s; } .champ .batteur path { fill: #eceae4; } .champ .batteur .axe { fill: #22305a; }
 .champ .pose { position: absolute; transform: translate(-50%, -50%); display: grid; grid-template-columns: 1fr; place-items: center; width: 34px; height: 30px; min-height: 0; padding: 0; border: 2px solid #c9d2e2; border-radius: 6px; background: #1a2340; font-size: 14px; line-height: 1; } .champ .pose > :is(span, em) { display: none; } .champ .pose:hover { border-color: #fff; background: #31406b; }
 .champ .f-tombante, .champ .f-fixe { border-bottom-width: 6px; height: 32px; } .champ .f-tombante { border-bottom-width: 2px; border-left-width: 6px; height: 26px; } .champ .f-etoile { border-radius: 50%; width: 33px; height: 33px; } .champ .f-couloir { border-radius: 16px; width: 30px; height: 40px; } .champ .f-tourniquet { border-left-width: 6px; border-right-width: 6px; width: 46px; height: 26px; } .champ .f-trou { border-radius: 50%; width: 38px; height: 38px; border-width: 4px; background: #05070d; } .champ .f-bumper { border-radius: 50%; width: 56px; height: 56px; border: 6px double #c9d2e2; } .champ .f-banc { width: 46px; height: 26px; } .champ .f-rampe { border-radius: 4px 4px 14px 14px; } .champ .f-rebond { border-radius: 4px; width: 32px; height: 46px; } .champ .f-batteur { border-radius: 14px; width: 38px; height: 27px; }
 .champ .f-l { border-radius: 50%; width: 30px; height: 30px; border-color: var(--lampe); background: #3a3420; color: var(--lampe); font-size: 12px; } .champ .f-b { border-radius: 3px; width: 32px; height: 26px; border-color: var(--bobine); background: #3c1d1a; color: #ffc3b5; font-size: 13px; }
+.champ .f-serree { width: 26px; height: 26px; font-size: 11px; }
 .champ .pose.doute { border-style: dashed; } .champ .pose.vise { box-shadow: 0 0 0 3px #ffffff55; border-color: #fff; }
 .champ .c.ferme { background: var(--entree); border-color: #fff0cf; color: #17191c; } .champ .c.verrou { outline: 2px solid var(--texte); outline-offset: 2px; }
 .champ .f-l.on { background: var(--lampe); border-color: #fff6d8; color: #17191c; box-shadow: 0 0 16px 4px #ffe08a99; } .champ .f-b.on { background: var(--bobine); border-color: #ffd5cb; color: #17191c; box-shadow: 0 0 16px 4px #ff6a4d99; }
@@ -185,7 +186,7 @@ html { scroll-padding: calc(var(--bandeau, 0px) + 10px) 0 84px; }
 @media (min-width: 721px) { body.vue-plateau:not(.test)[data-u] #plateau { grid-column: 1 / -1; grid-row: auto; } body.vue-plateau:not(.test)[data-u=jouer] main { grid-template-rows: none; } .vue-plateau #lejeu { grid-column: 1; } body.vue-plateau:not(.test)[data-u=entrainer] #entrainer { grid-column: 1 / -1; } .vue-plateau #effets { grid-column: 2 / -1; } }
 @media (max-width: 720px) {
   #plateau { grid-template-columns: minmax(0, 1fr); order: -3; } #deuxVues { width: 100%; margin-bottom: 12px; } #deuxVues button { flex: 1; } .vue-plateau #lejeu { order: 0; }
-  .champ .pose { width: 28px; height: 26px; font-size: 12px; border-width: 1.5px; } .champ :is(.f-tombante, .f-fixe) { height: 28px; border-bottom-width: 5px; } .champ .f-fixe { width: 25px; height: 19px; border-bottom-width: 3px; } .champ .f-tombante { width: 24px; height: 18px; border-bottom-width: 1.5px; border-left-width: 5px; } .champ .f-couloir { width: 26px; height: 32px; } .champ .f-etoile { width: 28px; height: 28px; } .champ .f-tourniquet { width: 38px; height: 24px; } .champ .f-trou { width: 32px; height: 32px; } .champ .f-bumper { width: 38px; height: 38px; } .champ .f-rebond { width: 28px; height: 38px; } .champ .f-batteur, .champ .f-banc { width: 32px; height: 24px; } .champ .f-l { width: 22px; height: 22px; font-size: 10px; } .champ .f-b { width: 26px; height: 24px; font-size: 11px; }
+  .champ .pose { width: 28px; height: 26px; font-size: 12px; border-width: 1.5px; } .champ :is(.f-tombante, .f-fixe) { height: 28px; border-bottom-width: 5px; } .champ .f-fixe { width: 25px; height: 19px; border-bottom-width: 3px; } .champ .f-tombante { width: 24px; height: 18px; border-bottom-width: 1.5px; border-left-width: 5px; } .champ .f-couloir { width: 26px; height: 32px; } .champ .f-etoile { width: 28px; height: 28px; } .champ .f-tourniquet { width: 38px; height: 24px; } .champ .f-trou { width: 32px; height: 32px; } .champ .f-bumper { width: 38px; height: 38px; } .champ .f-rebond { width: 28px; height: 38px; } .champ .f-batteur, .champ .f-banc { width: 32px; height: 24px; } .champ .f-l { width: 22px; height: 22px; font-size: 10px; } .champ .f-serree { width: 18px; height: 18px; font-size: 9px; border-width: 1px; } .champ .f-b { width: 26px; height: 24px; font-size: 11px; }
   .fiches { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cote .fiches > .rg { grid-template-columns: 30px minmax(0, 1fr); }
 }
 </style>
@@ -1706,7 +1707,7 @@ const FICHE = (() => {
   function plateau(p, permis) {
     p = objet(p); const fini = l => l.every(Number.isFinite), r = { hauteur: +p.hauteur || 180, source: dit(p.source), dessous: {} }; if (!p.contacts) return null;
     for (const t of 'cbl') { r[t] = Object.entries(objet(p[GENRES[t]])).filter(([n, v]) => permis[t](+n) && Array.isArray(v) && fini(v.slice(0, 2))).map(([n, v]) => ({ n: +n, x: v[0], y: v[1], forme: /^[a-z]{2,12}$/.test(v[2]) ? v[2] : '', doute: v.at(-1) === '?' })); r.dessous[t] = liste(objet(p.dessous)[GENRES[t]]).filter(permis[t]); }
-    r.batteurs = liste(p.batteurs).filter(b => Array.isArray(b) && b.length > 4 && fini(b)); r.dessin = liste(p.dessin).filter(d => Array.isArray(d) && /^(rampe|mur|aplat|insert)$/.test(d[0]) && (d[0] === 'insert' ? d.length > 2 && d.length < 6 : d.length > 4 && d.length % 2) && fini(d.slice(1))); return r;
+    r.batteurs = liste(p.batteurs).filter(b => Array.isArray(b) && b.length > 4 && fini(b)); r.dessin = liste(p.dessin).filter(d => Array.isArray(d) && /^(rampe|mur|aplat|insert|jumeau)$/.test(d[0]) && (/^(insert|jumeau)$/.test(d[0]) ? d.length > 2 && d.length < 6 : d.length > 4 && d.length % 2) && fini(d.slice(1))); return r;
   }
   // Ce qu'on sait d'un contact (c), d'une bobine (b) ou d'une lampe (l) : { nom, source, commun, confirme, reserve } ou null.
   const info = (id, t, n) => fiches.get(id)?.[t]?.get(n) || (t === 'c' && NOMS[code]?.[n] ? { nom: NOMS[code][n], source: PROFILS[code].commun, commun: true } : null);
@@ -2666,10 +2667,12 @@ globalThis.PLATEAU = (() => {
   function jumelle(rond, n, relais) {
     const l = lampes[n], k = lampes[relais]; if (!l) return; const allume = () => rond.classList.toggle('on', l.classList.contains('on') && (!k || k.classList.contains('on'))); allume(); suis(l, allume); suis(k, allume);
   }
+  // Un même contact peut être à deux endroits : le second s'allume avec le premier.
+  function jumeau(rond, n) { const c = element.c(n); if (!c) return; const ferme = () => rond.classList.toggle('on', c.classList.contains('ferme')); ferme(); suis(c, ferme); }
   function dessine(ou) {
     observe = new MutationObserver(l => { for (const { target: e } of l) for (const f of e.suites || []) f(); });
     const H = p.hauteur, s = svg('svg', { viewBox: `0 0 100 ${H}`, 'aria-hidden': true }, ou), contour = decor(s, H);
-    for (const [t, ...l] of p.dessin) if (t === 'rampe') { for (const c of ['rampe', 'rampe dedans']) svg('polyline', { points: points(l), class: c }, s); } else if (t === 'insert') jumelle(svg('circle', { cx: l[0], cy: l[1], r: 2.2, class: t }, s), l[2], l[3]); else svg(t === 'mur' ? 'polyline' : 'polygon', { points: points(l), class: t }, s);
+    for (const [t, ...l] of p.dessin) if (t === 'rampe') { for (const c of ['rampe', 'rampe dedans']) svg('polyline', { points: points(l), class: c }, s); } else if (t === 'insert') jumelle(svg('circle', { cx: l[0], cy: l[1], r: 2.2, class: t }, s), l[2], l[3]); else if (t === 'jumeau') jumeau(svg('circle', { cx: l[0], cy: l[1], r: l[3] || 3, class: t }, s), l[2]); else svg(t === 'mur' ? 'polyline' : 'polygon', { points: points(l), class: t }, s);
     svg('path', { d: contour, class: 'bord' }, s);
     for (const [x, y, bas, haut, long, n] of p.batteurs) {
       const g = svg('g', { class: 'batteur' }, s), c = element.c(n); svg('path', { d: `M0,-2.6 L${long},-1.3 A1.3,1.3 0 0 1 ${long},1.3 L0,2.6 A2.6,2.6 0 0 1 0,-2.6 Z` }, g); svg('circle', { r: 1, class: 'axe' }, g);
@@ -2678,12 +2681,12 @@ globalThis.PLATEAU = (() => {
   }
   function monte() {
     const ou = $('plateau'); ou.replaceChildren(); const mis = new Set, champ = cree('div', { className: 'champ' }, ou); champ.style.aspectRatio = `100 / ${p.hauteur}`; dessine(champ);
-    for (const t of 'lbc') for (const o of p[t]) { const e = element[t](o.n); mis.add(e); champ.append(e); e.classList.add('pose', 'f-' + (o.forme || t)); e.classList.toggle('doute', o.doute); e.style.left = o.x + '%'; e.style.top = o.y / p.hauteur * 100 + '%'; }
+    for (const t of 'lbc') for (const o of p[t]) { const e = element[t](o.n); mis.add(e); champ.append(e); e.classList.add('pose', 'f-' + t, 'f-' + (o.forme || t)); e.classList.toggle('doute', o.doute); e.style.left = o.x + '%'; e.style.top = o.y / p.hauteur * 100 + '%'; }
     const cote = cree('div', { className: 'cote' }, ou); cree('p', { className: 'aide', textContent: 'Touche un contact : la bille passe dessus. Garde l\'appui pour le laisser fermé.' }, cote); const groupe = (titre, aide, l, classe) => { l = l.filter(e => e && !mis.has(e)); if (!l.length) return; cree('h2', { textContent: titre }, cote); if (aide) cree('p', { className: 'aide', textContent: aide }, cote); const d = cree('div', { className: classe }, cote); for (const e of l) { mis.add(e); d.append(e); if (classe === 'fiches') e.classList.add('pose'); } };
     const D = p.dessous; groupe('Sous le plateau et dans la caisse', '', [...D.c.map(element.c), $('slam')], 'fiches'); groupe('Relais et bobines cachés', '', [...D.b.map(element.b), ...D.l.map(element.l)], 'fiches');
     groupe('Lampes à placer', 'Elles s\'allument en direct. On ne sait pas encore lesquelles elles sont sur le plateau.', lampes, 'matrice');
     const g = cree('ul', { className: 'legende' }, cote); for (const [c, t] of [['k-c', 'Contact'], ['k-l', 'Lampe'], ['k-b', 'Bobine'], ...'lbc'.split('').some(t => p[t].some(o => o.doute)) ? [['k-d', 'Place à confirmer']] : []]) cree('li', { className: c, textContent: t }, g);
-    cree('p', { className: 'aide', textContent: 'Petit rond jaune sans numéro : deuxième lampe de la même sortie. Les numéros libres restent dans la grille.' }, cote);
+    cree('p', { className: 'aide', textContent: 'Petit rond jaune sans numéro : deuxième lampe de la même sortie.' + (p.dessin.some(d => d[0] === 'jumeau') ? ' Rond gris sans numéro : deuxième place du même contact.' : '') + ' Les numéros libres restent dans la grille.' }, cote);
   }
   // Tout revient dans la grille, dans l'ordre.
   function range() {
