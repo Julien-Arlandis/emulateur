@@ -1,5 +1,5 @@
 {
- "version": "4.4",
+ "version": "4.5",
  "date": "2027-01-01",
  "puce": "ESP32-S3",
  "flash": 16,
@@ -21,22 +21,22 @@
  },
  "fichiers": {
   "demarrage": {
-   "nom": "demarrage-4.4.bin",
+   "nom": "demarrage-4.5.bin",
    "adresse": 0,
    "taille": 21088,
    "sha256": "30445dbcf2227cb7d366e7238e4be6a98e0ded43cb37e350c93b7251b1badeca"
   },
   "decoupage": {
-   "nom": "decoupage-4.4.bin",
+   "nom": "decoupage-4.5.bin",
    "adresse": 32768,
    "taille": 3072,
    "sha256": "ae5bd50ebae0fc566517353a33c931b332329dc85552df537e8ebc1c5b1c745e"
   },
   "programme": {
-   "nom": "programme-4.4.bin",
+   "nom": "programme-4.5.bin",
    "adresse": 65536,
    "taille": 715808,
-   "sha256": "00710da942d2a90b6f889ba35f4bcfcb9b3ead32d2267313fe00e0c10f18f216"
+   "sha256": "47e2fc46c7cd2ca0f0dd21befe9d309a643d2df703d926cb57a013d7f199a5ff"
   }
  }
 }
