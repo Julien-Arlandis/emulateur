@@ -1675,6 +1675,7 @@ globalThis.FLASH = (() => {
   <p class="aide" id="flash-programme">Je cherche le programme…</p>
   <div class="flash-carte">
     <h3>Première installation, par câble</h3>
+    <p class="aide"><b>Ta carte a déjà l’émulateur ? Mets-la à jour plus bas, en Bluetooth : ni câble, ni bouton.</b></p>
     <p class="aide">Installe tout, même sur une carte vierge. À faire une seule fois, sur un ordinateur. Branche la carte, sur la prise que tu veux.</p>
     <label><input type="radio" name="flash-j" value="copie" checked> Copier les jeux cochés sur la carte</label>
     <div class="flash-jeux" id="flash-jeux"></div>
@@ -1707,7 +1708,7 @@ globalThis.FLASH = (() => {
     const prend = async nom => { const r = await fetch(nom); if (!r.ok) throw new Error('Le programme n’a pas pu être téléchargé. Vérifie ta connexion à internet, puis recharge la page.'); return new Uint8Array(await r.arrayBuffer()); };
     const quitte = e => { e.preventDefault(); e.returnValue = ''; };
     function secours(texte) {                    // dernier recours : la carte n'est pas vue, ou ne répond à aucune façon
-      dit('usb', texte + ' Essaie d’abord l’autre prise de la carte, ou un autre câble : certains ne servent qu’à charger. Si rien n’y fait :', 'erreur');
+      dit('usb', texte + ' Si elle a déjà l’émulateur, mets-la plutôt à jour en Bluetooth, plus bas. Sinon, essaie l’autre prise de la carte, ou un autre câble : certains ne servent qu’à charger. Si rien n’y fait :', 'erreur');
       const l = document.createElement('ol'); l.append(...['Débranche la carte.', 'Rebranche-la en gardant son bouton BOOT appuyé, puis relâche-le.', 'Clique de nouveau sur « Installer par USB ».'].map(t => Object.assign(document.createElement('li'), { textContent: t }))); $('suivi-usb').append(l);
     }
     async function seul(zone, f) {                // une seule opération à la fois, écran allumé
@@ -2303,7 +2304,7 @@ const JEUX_CARTE = (() => {
   function montre() {
     const la = laCarte() && LIEN.reliee && !encours; if (!laCarte()) noms = null; if (!LIEN.reliee) demande = false;
     if (la && noms && !demande) { demande = true; tailles = new Map; libre = 0; maitre.envoie('@maj:roms'); }
-    $('jcEtat').textContent = encours ? 'Le jeu s\'arrête pendant l\'opération, puis repart.' : !laCarte() ? 'Connecte ta carte pour voir ses jeux. Le bouton est en haut de la page.' : !noms ? 'Je demande à ta carte ses jeux…' : !noms.length ? 'Ta carte n\'a aucun jeu.' : libre ? (k => k ? `Il reste de la place pour ${k > 30 ? 'plus de 30 autres jeux' : k > 1 ? `environ ${k} autres jeux` : 'un seul autre jeu'}.` : 'Ta carte est pleine : retire un jeu pour en mettre un autre.')(Math.floor((libre - 8192) / Math.max(20000, [...tailles.values()].reduce((a, b) => a + b, 0) / tailles.size * 1.07))) : '';
+    $('jcEtat').textContent = encours ? 'Le jeu s\'arrête pendant l\'opération, puis repart.' : !laCarte() ? 'Connecte ta carte pour voir ses jeux. Le bouton est en haut de la page.' : !noms ? 'Je demande à ta carte ses jeux…' : !noms.length ? 'Ta carte n\'a aucun jeu.' : libre ? (k => k ? `Il reste de la place pour ${k > 30 ? 'plus de 30 autres jeux' : k > 1 ? `environ ${k} autres jeux` : 'un seul autre jeu'}.` : 'Ta carte est pleine : retire un jeu pour en mettre un autre.')(Math.floor((libre - 8192) / Math.max(20000, [...tailles.values()].reduce((a, b) => a + b, 0) / (tailles.size || 1) * 1.07))) : '';
     $('jcListe').replaceChildren(...(noms || []).map(n => { const li = cree('li', { className: n === courant ? 'on' : '' }); cree('b', { textContent: titre(n) }, li);
       if (n === courant) cree('span', { textContent: 'Tourne en ce moment' }, li); else cree('button', { textContent: 'Jouer', disabled: !la, onclick: () => { envoie(`@rom:name=${encodeURIComponent(n)}`); document.querySelector('#usages [data-u=jouer]').click(); } }, li);
       const r = cree('button', { textContent: 'Retirer', ariaLabel: `Retirer ${titre(n)}`, disabled: !la, hidden: !INTEGRE['flash/update.js'], onclick: () => { if (r.textContent === 'Retirer') { r.textContent = 'Oui, retirer'; r.classList.add('sur'); setTimeout(() => { r.textContent = 'Retirer'; r.classList.remove('sur'); }, 5000); } else change(n, ''); } }, li); return li; }));
