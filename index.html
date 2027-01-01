@@ -1553,7 +1553,8 @@ globalThis.FLASH = (() => {
         jeux = []; for (const nom of noms) jeux.push({ nom, octets: miens.get(nom) || await prend(ROM(nom)) });
       }
       await installe({ port, binaire, jeux, suivi: s, journal, verifie: id => verifieCarte('usb', id, binaire.emulateur) });
-      redemande = false; dit('usb', 'Installation terminée. Appuie maintenant sur « Connecter ma carte », en haut de la page.', 'bon'); globalThis.LIEN?.installee?.();
+      redemande = false; dit('usb', 'Installation terminée. Il reste à relier ta carte en Bluetooth pour jouer.', 'bon');
+      if (typeof connecteCarte === 'function' && navigator.bluetooth) { const b = Object.assign(document.createElement('button'), { className: 'plein', textContent: 'Connecter ma carte' }); b.onclick = () => connecteCarte(); $('suivi-usb').append(b); }      // le bandeau n'a pas de bouton sur cet écran
     }
     async function relie() {
       if (carte?.relie) { carte.ferme(); carte = null; etat = null; return montre(); }
@@ -2036,7 +2037,9 @@ const JEUX_CARTE = (() => {
     if (encours) return; encours = true; LIEN.reserve(); const t = LIEN.client(), quitte = e => { e.preventDefault(); e.returnValue = ''; }, quoi = titre(retire || ajoute); addEventListener('beforeunload', quitte); montre(); dit('Je prépare ta carte…');
     try {
       const { Carte } = await (module ||= import(URL.createObjectURL(new Blob([INTEGRE['flash/update.js']], { type: 'text/javascript' })))), c = new Carte(t); c.relie = LIEN.reliee;
-      if ((await c.etat())?.roms !== '1') throw new Error('Le programme de ta carte est trop ancien pour cela. Mets-la d\'abord à jour avec Préparer ma carte.');
+      let e = null; for (let i = 0; i < 3 && !e; i++) { if (i) await new Promise(r => setTimeout(r, 2000)); e = await c.etat(); }      // elle vient peut-être de redémarrer
+      if (!e && parseFloat(versionCarte) >= 4) throw new Error('Ta carte ne répond pas encore. Attends quelques secondes, puis réessaie.');
+      if (e?.roms !== '1') throw new Error('Le programme de ta carte est trop ancien pour cela. Mets-la d\'abord à jour avec Préparer ma carte.');
       const L = []; if (ajoute) { const n = ASSEMBLE.propre(ajoute.replace(' (la tienne)', '')); L.push({ nom: n, octets: ajoutes.has(ajoute) ? (await ROMS_A_MOI()).find(j => j.nom === n).octets : await romFournie(ajoute) }); }
       await c.changeJeux({ retire: retire ? [retire] : [], ajoute: L, suivi: (x, part) => dit(x.replaceAll(L[0]?.nom || retire, quoi), '', part) }); dit(retire ? `${quoi} n'est plus sur ta carte.` : `${quoi} est sur ta carte.`, 'bon');
     } catch (e) { dit(e.message, 'erreur'); }
