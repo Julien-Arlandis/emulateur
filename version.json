@@ -1,1 +1,49 @@
-{ "version": "4.6" }
+{
+ "version": "4.7",
+ "carte": {
+  "emulateur": "g80",
+  "version": "4.7",
+  "date": "2027-01-01",
+  "puce": "ESP32-S3",
+  "flash": 16,
+  "max": 3145728,
+  "cartes": [
+   {
+    "famille": 1,
+    "rev_min": 1,
+    "rev_max": 255
+   }
+  ],
+  "jeux": {
+   "adresse": 4259840,
+   "taille": 2097152
+  },
+  "choix": {
+   "adresse": 6356992,
+   "taille": 8192
+  },
+  "fichiers": {
+   "demarrage": {
+    "nom": "g80-4.7.bin",
+    "position": 0,
+    "adresse": 0,
+    "taille": 21040,
+    "sha256": "4590caef80ca85c132c717a270c44ce392d72255d5d12b47c7eca2241d3cf01a"
+   },
+   "decoupage": {
+    "nom": "g80-4.7.bin",
+    "position": 32768,
+    "adresse": 32768,
+    "taille": 3072,
+    "sha256": "ae5bd50ebae0fc566517353a33c931b332329dc85552df537e8ebc1c5b1c745e"
+   },
+   "programme": {
+    "nom": "g80-4.7.bin",
+    "position": 65536,
+    "adresse": 65536,
+    "taille": 715664,
+    "sha256": "8849e7aafd1e1fb4e120390803fdd448e4bb7df7725c5c27c832257bea4cac2c"
+   }
+  }
+ }
+}

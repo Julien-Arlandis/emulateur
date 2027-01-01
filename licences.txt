@@ -1,5 +1,5 @@
 Le moteur, la page et le programme de la carte sont originaux, tous droits réservés. Le programme de la carte contient
-aussi les bibliothèques suivantes (ESP-IDF 5.4 et usb_host_uac 1.5.1, d'Espressif), et flash/esptool.js est esptool-js.
+aussi les bibliothèques suivantes (ESP-IDF 5.4 et usb_host_uac 1.5.1, d'Espressif), et la page contient esptool-js.
 
 
 ==== ESP-IDF, usb_host_uac, esptool-js, NimBLE, mbedTLS : Apache 2.0 ====
