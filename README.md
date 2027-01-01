@@ -1,7 +1,15 @@
 # Émulateur
 
-Site : https://julien-arlandis.github.io/emulateur/
+**Le site : https://julien-arlandis.github.io/emulateur/**
 
-**Ce dépôt est jetable.** Tout son contenu est fabriqué d'un coup depuis un autre dépôt, privé, et remplacé à chaque version. Ne modifie rien ici : la prochaine publication l'effacerait.
+| Élément | Ce que c'est |
+|---|---|
+| `index.html` | la page du site |
+| `emulators/` | les émulateurs : `.wasm` pour la page, `.bin` pour la carte |
+| `games/` | les fiches des jeux : noms des contacts, des bobines et des lampes, réglages |
+| `roms/` | les jeux proposés sur le site |
+| `licenses.txt` | les licences des bibliothèques utilisées |
 
-Licences des bibliothèques incluses : `licenses.txt`. Le reste est original, tous droits réservés.
+Dans chaque dossier, `g80` veut dire Gottlieb System 80, 80A et 80B.
+
+Ce dépôt est fabriqué automatiquement et remplacé à chaque version : ne modifie rien ici. Hors bibliothèques, tout est original, tous droits réservés.
